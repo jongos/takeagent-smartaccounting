@@ -1,5 +1,9 @@
 /** Registered cost-snapshot profiles (certification state is documented per profile). */
 export const profiles = Object.freeze({
+  'takeagent-mapped-cost-v1': Object.freeze({
+    id: 'takeagent-mapped-cost-v1', certification: 'mapped-columns', source: 'takeagent-normalized',
+    lineIdForAccount(account) { return account; },
+  }),
   'takeagent-synthetic-cost-v1': Object.freeze({
     id: 'takeagent-synthetic-cost-v1',
     certification: 'synthetic-contract',

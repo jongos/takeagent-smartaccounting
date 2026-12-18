@@ -6,7 +6,7 @@ import { costFindings } from '../src/companion.js';
 const context = {tenantId:'demo',projectId:'demo',currency:'USD',today:'2026-11-17'};
 const options = () => ({ mapping:Object.fromEntries(['account',...fields].map(x=>[x,x])), metadata:{...context,sourceProjectId:'demo',revision:'r1',asOf:'2026-11-17',basis:'cumulative',commitmentBasis:'unpaid-not-in-actuals',reportScope:'full-project-unfiltered',complete:true},totals:Object.fromEntries(fields.map(x=>[x,'100'])) });
 const csv = () => ['account,'+fields.join(','),'1000,100,100,100,100,100,100'].join('\r\n');
-test('CSV mapping preserves physical row, exact totals and file fingerprint', () => { const p = previewCsv(csv(),options(),context); assert.equal(p.snapshot.rows[0].sourceRow,2); assert.equal(p.snapshot.totals.actuals,'10000'); assert.match(p.provenance.sha256,/^[a-f0-9]{64}$/); });
+test('CSV mapping preserves physical row, exact totals and file fingerprint', () => { const p = previewCsv(csv(),options(),context); assert.equal(p.profileCertification,'mapped-columns'); assert.equal(p.snapshot.rows[0].sourceRow,2); assert.equal(p.snapshot.totals.actuals,'10000'); assert.match(p.provenance.sha256,/^[a-f0-9]{64}$/); });
 test('quoted fields, BOM, CRLF and final newline', () => { assert.deepEqual(parseCsv('\uFEFFa,b\r\n"x,y","z""z"\r\n'),[['a','b'],['x,y','z"z']]); });
 for (const [label, value] of [['ragged','a,b\n1'],['duplicate headers','a,a\n1,2'],['unterminated','a,b\n"1,2'],['trailing junk','a,b\n"1"x,2'],['blank header',',b\n1,2'],['null byte','a,b\n1,\0']]) test(`rejects ${label}`,()=>assert.throws(()=>parseCsv(value)));
 test('rejects oversized data and cells',()=>{assert.throws(()=>parseCsv('a'.repeat(2000001)));assert.throws(()=>parseCsv('a\n'+'x'.repeat(2001)));});

@@ -45,3 +45,7 @@ Validation: `npm run lint` and `npm test` passed 51/51. License file left for ow
 ## 2026-11-18 — Adopt the MediaHedge License
 
 Added the proprietary `LICENSE` (MediaHedge License v1.0), set `package.json` `license` to `SEE LICENSE IN LICENSE`, and documented terms in the README. Validation: `npm run lint` and `npm test` pass locally. No adapter or runtime code changes.
+
+## 2026-12-17 — Label mapped accounting CSV previews with their actual profile
+
+Aligned offline validation with TakeAgent so ambiguous inputs cannot be mistaken for a verified report. Added synthetic regression coverage. All 57 tests passed locally. Live vendor access and native export certification were not tested. Publication is pending.

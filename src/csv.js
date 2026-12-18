@@ -34,6 +34,6 @@ export function previewCsv(text, { mapping, metadata, totals }, context) {
   if (headers.length !== keys.length || headers.some(h => !keys.some(k => mapping[k] === h))) fail('UNSELECTED_COLUMNS');
   const positions = Object.fromEntries(keys.map(k => [k, headers.indexOf(mapping[k])]));
   const rows = data.map((r, i) => ({ kind: 'detail', ...Object.fromEntries(keys.map(k => [k, r[positions[k]]])), sourceRow: i + 2 }));
-  const result = preview({ ...metadata, profile: 'takeagent-synthetic-cost-v1', rows, totals }, context);
+  const result = preview({ ...metadata, profile: 'takeagent-mapped-cost-v1', rows, totals }, context);
   return { ...result, provenance: { format: 'csv', sha256: createHash('sha256').update(text).digest('hex'), headerRow: 1, mapping: Object.fromEntries(keys.map(k => [k, positions[k] + 1])) } };
 }
